@@ -4,34 +4,34 @@ This skill allows agents to track tasks and bugs using a local Markdown-based is
 
 ## Usage
 
-You can invoke the tracker using the following Python script:
+You can invoke the tracker using the `exec` tool with `background: true`:
 
-```bash
+```
 python3 scripts/issues.py <command> [options]
 ```
 
 ### Commands
 
 *   **Create an Issue**
-    ```bash
+    ```
     python3 scripts/issues.py create --project <ProjectName> --type <bug|feature|task> --priority <high|medium|low> --title "<Issue Title>" [--body "<Description>"]
     ```
     Creates a new issue and returns the file path of the new issue (e.g., `ISSUE-001.md`).
 
 *   **List Issues**
-    ```bash
+    ```
     python3 scripts/issues.py list [--project <ProjectName>] [--status <open|closed>] [--type <bug|feature|task>]
     ```
     Outputs a Markdown table of all issues. You can filter by project, status, or type.
 
 *   **Show an Issue**
-    ```bash
+    ```
     python3 scripts/issues.py show <ISSUE-ID>
     ```
     Displays the full content of the specified issue (e.g., `ISSUE-001`).
 
 *   **Update an Issue**
-    ```bash
+    ```
     python3 scripts/issues.py update <ISSUE-ID> [--status <open|closed>] [--commit <commit_hash>]
     ```
     Updates the status or resolution commit for a specific issue.
