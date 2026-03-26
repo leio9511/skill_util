@@ -6,7 +6,7 @@ import argparse
 import glob
 from datetime import datetime
 
-ISSUES_DIR = '/root/.openclaw/workspace/.issues'
+ISSUES_DIR = '/root/.openclaw/workspace/projects/issue_db'
 
 def ensure_dir():
     if not os.path.exists(ISSUES_DIR):
@@ -63,6 +63,10 @@ def save_issue(filepath, metadata, body):
     
     with open(filepath, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines))
+    import subprocess
+    subprocess.run(["git", "-C", ISSUES_DIR, "add", filepath], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    issue_id_val = metadata.get('id', 'issue')
+    subprocess.run(["git", "-C", ISSUES_DIR, "commit", "-m", f"chore(issue): update {issue_id_val}"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def cmd_create(args):
     issue_id = get_next_id()
